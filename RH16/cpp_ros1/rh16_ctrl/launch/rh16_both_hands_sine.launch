@@ -1,0 +1,28 @@
+<launch>
+  <!-- Start two control nodes on same ryhand_cmd topic; use force_lr to split hands -->
+  <node pkg="rh16_ctrl" type="rh_ctrl" name="rh16_ctrl_left" output="screen" args="can0">
+    <param name="force_lr" value="0" />
+    <param name="ryhand_sub_topic_name" value="/rh16/ryhand_cmd" />
+    <param name="ryhand_pub_topic_name" value="ryhand_status_left" />
+    <!-- Optional biases and lock position tuning -->
+    <param name="lock_pos_16" value="2048" />
+    <param name="thumb_abd_bias_deg" value="0.0" />
+    <param name="index_abd_bias_deg" value="0.0" />
+  </node>
+
+  <node pkg="rh16_ctrl" type="rh_ctrl" name="rh16_ctrl_right" output="screen" args="can1">
+    <param name="force_lr" value="1" />
+    <param name="ryhand_sub_topic_name" value="/rh16/ryhand_cmd" />
+    <param name="ryhand_pub_topic_name" value="ryhand_status_right" />
+    <param name="lock_pos_16" value="2048" />
+    <param name="thumb_abd_bias_deg" value="0.0" />
+    <param name="index_abd_bias_deg" value="0.0" />
+  </node>
+
+  <!-- Single test publisher drives both hands with sine motion (mode 0) -->
+  <node pkg="rh16_ctrl" type="rh_test" name="rh16_test_sine" output="screen">
+    <param name="mode" value="0" />
+    <!-- lr is ignored by controllers when force_lr is set; keep 0 here -->
+    <param name="lr" value="0" />
+  </node>
+</launch>

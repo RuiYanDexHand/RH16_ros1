@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<package format="2">
+  <name>rh16_ctrl_py</name>
+  <version>0.0.1</version>
+  <description>RH16 Python control node (ROS1)</description>
+  <maintainer email="dev@example.com">maintainer</maintainer>
+  <license>BSD</license>
+
+  <buildtool_depend>catkin</buildtool_depend>
+
+  <build_depend>rospy</build_depend>
+  <build_depend>std_msgs</build_depend>
+  <build_depend>rh16_msg_py</build_depend>
+  <build_depend>rh16_cmd_py</build_depend>
+
+  <exec_depend>rospy</exec_depend>
+  <exec_depend>std_msgs</exec_depend>
+  <exec_depend>rh16_msg_py</exec_depend>
+  <exec_depend>rh16_cmd_py</exec_depend>
+
+</package>

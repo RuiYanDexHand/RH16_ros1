@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<package format="2">
+  <name>rh16_ctrl</name>
+  <version>0.0.1</version>
+  <description>ROS1 control node for RH16</description>
+  <maintainer email="1109920475@qq.com">zhang</maintainer>
+  <license>Apache 2.0</license>
+
+  <buildtool_depend>catkin</buildtool_depend>
+
+  <depend>roscpp</depend>
+  <depend>roslib</depend>
+  <depend>rh16_msg</depend>
+  <depend>rh16_cmd</depend>
+
+  <build_depend>eigen</build_depend>
+  <exec_depend>eigen</exec_depend>
+
+  <build_depend>message_runtime</build_depend>
+  <exec_depend>message_runtime</exec_depend>
+</package>

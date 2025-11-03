@@ -1,0 +1,21 @@
+<launch>
+  <!-- 左手控制节点：固定 can0，独立话题 -->
+  <node pkg="rh16_ctrl_py" type="rh16_ctrl_node.py" name="rh16_ctrl_left" output="screen">
+    <param name="hand_type" value="left" />
+    <param name="can_interface" value="can0" />
+    <param name="cmd_topic" value="ryhand_cmd_left" />
+    <param name="status_topic" value="ryhand_status_left" />
+  </node>
+
+  <!-- 右手控制节点：固定 can1，独立话题 -->
+  <node pkg="rh16_ctrl_py" type="rh16_ctrl_node.py" name="rh16_ctrl_right" output="screen">
+    <param name="hand_type" value="right" />
+    <param name="can_interface" value="can1" />
+    <param name="cmd_topic" value="ryhand_cmd_right" />
+    <param name="status_topic" value="ryhand_status_right" />
+  </node>
+
+  <!-- 双手测试节点：固定模式0正弦，分别发布到左右手话题 -->
+  <!-- 通过 launch-prefix 强制使用 python3 运行，规避 shebang/CRLF 问题，提高可移植性 -->
+  <node pkg="rh16_ctrl_py" type="dual_hand_test_node.py" name="rh16_dual_test" output="screen" launch-prefix="python3" />
+</launch>
